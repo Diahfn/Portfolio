@@ -1,19 +1,20 @@
 # Personal Portfolio — Diah Fitrianingrum
 
-Four projects, one HTML file, zero frameworks. This repo holds the site itself, not a build pipeline pretending to be one.
+Three case studies, one HTML file, one CSS file, zero JavaScript. This repo holds the site itself, not a build pipeline pretending to be one.
 
 **Live site:** https://diahfn.github.io/Portfolio/
 
 ## What's in here
 
-- `index.html` — everything: case studies, skills breakdown, contact links
-- `Diah-Fitrianingrum-CV.pdf` — the resume, in case scrolling isn't your thing
+- `index.html` — the page: case studies, skills breakdown, contact links
+- `styles.css` — all styling and layout
+- `Diah-Fitrianingrum.pdf` — the resume, in case scrolling isn't your thing
 
 ## Stack
 
-Plain HTML, CSS, and JavaScript. No React, no bundler, no `node_modules` folder eating your disk.
+Plain HTML and CSS. No React, no bundler, no `node_modules` folder eating your disk.
 
-The architecture diagrams (IBM ACE flows, Kong Gateway routing) are hand-built SVG, animated with CSS keyframes triggered on scroll. The theme toggle persists through LocalStorage. Both run on vanilla JS because the problem didn't need more than that.
+The architecture diagrams (IBM ACE flows, Kong Gateway routing) are hand-built SVG, animated with CSS keyframes when a case study is opened. The case toggles use `<details>` and the mobile menu uses `:target`, so there is no JavaScript at all.
 
 ## What it covers
 

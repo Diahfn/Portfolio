@@ -1,2028 +1,464 @@
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Diah Fitrianingrum - Full-Stack Developer &amp; System Integrator
-    </title>
+    <meta name="theme-color" content="#f4efe6" />
+    <meta name="description" content="Diah Fitrianingrum: Middleware Engineer &amp; Full-Stack Developer. Enterprise middleware for port terminals and logistics." />
+    <title>Diah Fitrianingrum | Middleware Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23c45d3b'/%3E%3Cpath d='M27 30h46v12H53v29H41V42H27z' fill='%23f4efe6'/%3E%3C/svg%3E" />
     <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
+      :root {
+        --paper: #f4efe6;
+        --paper-deep: #e9e0d3;
+        --ink: #1d2a25;
+        --ink-soft: #52625a;
+        --rust: #c45d3b;
+        --rust-dark: #a9472c;
+        --lime: #cad76d;
+        --line: rgba(29, 42, 37, 0.18);
+        --line-light: rgba(244, 239, 230, 0.25);
+        --serif: "Fraunces", Georgia, serif;
+        --sans: "DM Sans", Arial, sans-serif;
+        --mono: "DM Mono", monospace;
+        --max: 1280px;
+      }
+      
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 16px; line-height: 1.5; overflow-x: hidden; }
+      a { color: inherit; text-decoration: none; }
+      button { color: inherit; font: inherit; }
+      a:focus-visible, summary:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+      ::selection { background: var(--lime); color: var(--ink); }
+      .grain { position: fixed; inset: 0; pointer-events: none; opacity: .08; z-index: 20; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
+      .section-pad { padding-left: max(24px, calc((100vw - var(--max)) / 2)); padding-right: max(24px, calc((100vw - var(--max)) / 2)); }
+      .site-header { width: 100%; max-width: var(--max); margin: 0 auto; height: 94px; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 10; padding: 0 24px; }
+      .wordmark { display: flex; align-items: center; gap: 11px; text-transform: lowercase; }
+      .wordmark-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px 12px 12px 3px; background: var(--rust); color: var(--paper); font: 700 15px/1 var(--mono); letter-spacing: -2px; transform: rotate(-6deg); }
+      .wordmark-name { font: 600 11px/1.05 var(--mono); letter-spacing: -.2px; }
+      .desktop-nav { display: flex; gap: 33px; margin-left: 90px; font: 500 12px var(--mono); color: var(--ink-soft); }
+      .desktop-nav a, .text-link, .contact-social, .site-footer a { transition: color .2s ease; }
+      .desktop-nav a:hover, .text-link:hover, .contact-social:hover, .site-footer a:hover { color: var(--rust); }
+      .header-meta { display: flex; align-items: center; gap: 20px; }
+      .availability { font: 500 10px var(--mono); color: var(--ink-soft); }
+      .availability-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(202,215,109,.2); }
+      .menu-toggle { display: none; padding: 6px 0 6px 10px; cursor: pointer; }
+      .menu-toggle span { display: block; width: 26px; height: 2px; margin: 6px 0; background: var(--ink); }
+      .menu-close { display: none; }
+      .menu-close span:first-child { transform: translateY(4px) rotate(45deg); }
+      .menu-close span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
+      .mobile-menu { display: none; }
+      .hero { min-height: 666px; position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); align-items: center; gap: 40px; padding-top: 26px; padding-bottom: 108px; }
+      .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 25px; color: var(--ink-soft); font: 500 11px var(--mono); letter-spacing: .02em; text-transform: uppercase; }
+      .eyebrow-line { width: 28px; height: 1px; display: inline-block; background: var(--rust); }
+      .accent-eyebrow { color: var(--rust); }
+      .hero h1, h2, h3, p { margin-top: 0; }
+      .hero h1 { max-width: 720px; margin-bottom: 24px; font: 600 clamp(66px, 10vw, 144px)/.8 var(--serif); letter-spacing: -.075em; }
+      .hero h1 em, h2 em, h3 em { color: var(--rust); font-style: italic; font-weight: 600; }
+      .hero-intro { max-width: 410px; margin-bottom: 34px; color: var(--ink-soft); font-size: 17px; line-height: 1.45; }
+      .hero-actions { display: flex; align-items: center; gap: 25px; }
+      .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 29px; min-width: 185px; padding: 16px 18px; border: 1px solid transparent; font: 500 12px var(--mono); transition: background .25s ease, color .25s ease, transform .25s ease; }
+      .button span { font-size: 18px; line-height: 0; }
+      .button:hover { transform: translateY(-3px); }
+      .button-dark { background: var(--ink); color: var(--paper); }
+      .button-dark:hover { background: var(--rust); }
+      .text-link { padding-bottom: 5px; border-bottom: 1px solid var(--ink); font: 500 11px var(--mono); }
+      .text-link span { padding-left: 8px; font-size: 14px; }
+      .hero-aside { position: relative; align-self: stretch; min-height: 430px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+      .hero-orbit { width: min(33vw, 425px); aspect-ratio: 1; position: relative; }
+      .orbit-ring { position: absolute; inset: 12%; border: 1px solid rgba(196,93,59,.45); border-radius: 50%; }
+      .orbit-ring-one { transform: rotate(25deg) scaleY(.47); border-color: var(--rust); }
+      .orbit-ring-two { transform: rotate(-25deg) scaleY(.47); border-color: var(--ink); }
+      .orbit-core { position: absolute; inset: 39%; display: grid; place-items: center; border-radius: 50%; background: var(--rust); color: var(--paper); font: 500 32px var(--mono); letter-spacing: -5px; transform: rotate(-8deg); }
+      .orbit-node { position: absolute; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: var(--ink); background: var(--lime); font: 500 10px var(--mono); }
+      .node-one { top: 5%; right: 25%; }
+      .node-two { left: 5%; top: 46%; background: var(--ink); color: var(--paper); }
+      .node-three { right: 4%; bottom: 19%; background: var(--paper-deep); border: 1px solid var(--line); }
+      .aside-caption { width: 100%; max-width: 300px; padding-left: 38px; margin: 0; color: var(--ink-soft); font: 500 12px/1.45 var(--mono); }
+      .aside-caption span { color: var(--rust); }
+      .scroll-cue { position: absolute; left: max(24px, calc((100vw - var(--max)) / 2)); bottom: 31px; display: flex; align-items: center; gap: 15px; font: 500 10px var(--mono); color: var(--ink-soft); text-transform: uppercase; }
+      .scroll-line { width: 52px; height: 1px; background: var(--rust); }
+      .signal-strip { display: flex; align-items: stretch; min-height: 112px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-left: max(24px, calc((100vw - var(--max)) / 2)); padding-right: max(24px, calc((100vw - var(--max)) / 2)); }
+      .signal-item { flex: 1; display: flex; align-items: center; gap: 15px; border-right: 1px solid var(--line); padding: 0 30px; }
+      .signal-item:first-child { padding-left: 0; }
+      .signal-item strong { font: 600 41px/.9 var(--serif); letter-spacing: -.08em; }
+      .signal-item strong span { color: var(--rust); }
+      .signal-item > span { color: var(--ink-soft); font: 500 10px/1.2 var(--mono); text-transform: uppercase; }
+      .signal-note { flex: 1; padding: 33px 0 0 34px; color: var(--rust); font: 600 13px/1.2 var(--serif); font-style: italic; }
+      .signal-note span { color: var(--ink); }
+      .section-label { display: flex; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--line); color: var(--ink-soft); font: 500 10px var(--mono); text-transform: uppercase; letter-spacing: .03em; }
+      .about { padding-top: 132px; padding-bottom: 150px; }
+      .about-grid { display: grid; grid-template-columns: minmax(280px, .85fr) minmax(300px, 1.15fr); gap: 120px; padding-top: 66px; }
+      .about h2, .work h2, .stack h2, .contact h2 { margin-bottom: 0; font: 600 clamp(52px, 6.5vw, 88px)/.85 var(--serif); letter-spacing: -.065em; }
+      .about-body { padding-top: 10px; max-width: 580px; }
+      .lead-copy { max-width: 510px; margin-bottom: 26px; font: 600 24px/1.18 var(--serif); letter-spacing: -.02em; }
+      .about-body > p:not(.lead-copy) { max-width: 500px; color: var(--ink-soft); font-size: 15px; }
+      .principles { margin-top: 57px; border-top: 1px solid var(--line); }
+      .principle { display: block; padding: 23px 0 25px; border-bottom: 1px solid var(--line); }
+      .principle strong { font-size: 14px; color: var(--rust); }
+      .principle p { margin: 4px 0 0; color: var(--ink-soft); font-size: 12px; }
+      .work { padding-top: 27px; padding-bottom: 148px; background: var(--paper-deep); }
+      .work-header { display: flex; justify-content: space-between; align-items: end; gap: 40px; padding: 66px 0 67px; }
+      .work-header-note { max-width: 260px; margin-bottom: 4px; color: var(--ink-soft); font: 12px/1.45 var(--mono); }
+      .case-list { border-top: 1px solid var(--ink); }
+      .case-card { display: grid; grid-template-columns: 110px minmax(0, 1fr) 214px; gap: 24px; padding: 34px 0 31px; border-bottom: 1px solid var(--ink); }
+      .case-card.case-featured { background: rgba(244,239,230,.4); margin: 0 -22px; padding-left: 22px; padding-right: 22px; }
+      .case-index { padding-top: 5px; font: 500 11px var(--mono); }
+      .case-main { min-width: 0; }
+      .case-topline { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 20px; color: var(--rust-dark); font: 500 10px var(--mono); text-transform: uppercase; }
+      .case-topline span:last-child { color: var(--ink-soft); text-align: right; }
+      .case-card h3 { margin-bottom: 17px; font: 600 clamp(38px, 4.2vw, 61px)/.85 var(--serif); letter-spacing: -.06em; }
+      .case-summary { max-width: 475px; margin-bottom: 18px; color: var(--ink-soft); font-size: 14px; }
+      .case-more summary { list-style: none; }
+      .case-more summary::-webkit-details-marker { display: none; }
+      .case-toggle { display: flex; align-items: center; gap: 18px; width: fit-content; cursor: pointer; color: var(--rust-dark); font: 500 11px var(--mono); }
+      .t-open, .case-more[open] .t-closed { display: none; }
+      .case-more[open] .t-open { display: inline; }
+      .toggle-icon { display: inline-grid; place-items: center; width: 27px; height: 27px; border: 1px solid var(--rust); border-radius: 50%; font-size: 15px; transition: transform .25s ease, background .25s ease, color .25s ease; }
+      .case-toggle:hover .toggle-icon { background: var(--rust); color: var(--paper); }
+      .case-more[open] .toggle-icon { transform: rotate(90deg); }
+      .case-more[open] > :not(summary) { animation: reveal .4s ease both; }
+      @keyframes reveal { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+      .arch { margin: 28px 0 0; padding: 12px 16px 14px; border: 1px solid var(--line); background: rgba(244,239,230,.55); }
+      .arch figcaption { color: var(--ink-soft); font: 500 10px var(--mono); text-transform: uppercase; letter-spacing: .03em; }
+      .arch svg { display: block; width: 100%; height: auto; margin-top: 8px; --arch-box: var(--paper); --arch-box2: var(--paper-deep); --arch-stroke: rgba(29,42,37,.35); --arch-text: var(--ink); --arch-text-muted: var(--ink-soft); }
+      .arch .flow-line { stroke-dasharray: 220; stroke-dashoffset: 220; }
+      .case-more[open] .flow-line { animation: flowDraw .7s ease forwards; }
+      .case-more[open] .flow-line:nth-of-type(2) { animation-delay: .15s; }
+      .case-more[open] .flow-line:nth-of-type(3) { animation-delay: .3s; }
+      .case-more[open] .flow-line:nth-of-type(4) { animation-delay: .45s; }
+      .case-more[open] .flow-line:nth-of-type(5) { animation-delay: .6s; }
+      .case-more[open] .flow-line:nth-of-type(6) { animation-delay: .75s; }
+      @keyframes flowDraw { to { stroke-dashoffset: 0; } }
+      .case-detail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; }
+      .detail-label { color: var(--rust); font: 500 10px var(--mono); text-transform: uppercase; }
+      .case-detail p { margin: 8px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
+      .case-proof { display: grid; grid-template-columns: 1fr 1fr; align-content: center; column-gap: 14px; row-gap: 4px; padding-left: 20px; border-left: 1px solid var(--line); }
+      .proof-value { font: 600 32px/.8 var(--serif); letter-spacing: -.07em; }
+      .case-proof > span:not(.proof-value) { color: var(--ink-soft); font: 500 9px/1.15 var(--mono); text-transform: uppercase; }
+      .case-proof i { grid-column: 1 / -1; display: block; height: 1px; margin: 12px 0; background: var(--line); }
+      .stack { padding-top: 25px; padding-bottom: 157px; }
+      .stack-grid { display: grid; grid-template-columns: minmax(270px, .8fr) minmax(400px, 1.2fr); gap: 130px; padding-top: 67px; }
+      .stack-heading > p:last-child { max-width: 280px; margin-top: 28px; color: var(--ink-soft); font-size: 14px; }
+      .stack-groups { border-top: 1px solid var(--line); }
+      .stack-group { display: block; padding: 23px 0 25px; border-bottom: 1px solid var(--line); }
+      .stack-group h3 { margin: 0 0 8px; font: 600 23px var(--serif); letter-spacing: -.03em; color: var(--rust); }
+      .stack-group p { max-width: 530px; margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
+      .contact { min-height: 635px; position: relative; overflow: hidden; padding-top: 25px; padding-bottom: 32px; background: var(--ink); color: var(--paper); }
+      .contact .section-label { border-color: var(--line-light); color: rgba(244,239,230,.6); }
+      .contact .section-label span:first-child { color: var(--lime); }
+      .contact-inner { position: relative; z-index: 1; max-width: 700px; padding-top: 106px; }
+      .contact .eyebrow { color: var(--lime); }
+      .contact h2 { font-size: clamp(63px, 8.5vw, 118px); }
+      .contact h2 em { color: var(--lime); }
+      .contact-copy { max-width: 410px; margin: 33px 0 35px; color: rgba(244,239,230,.68); font-size: 15px; }
+      .contact-actions { display: flex; align-items: center; gap: 29px; }
+      .button-light { min-width: 215px; background: var(--lime); color: var(--ink); }
+      .button-light:hover { background: var(--paper); }
+      .contact-social { display: flex; align-items: center; gap: 14px; padding-bottom: 5px; border-bottom: 1px solid var(--lime); color: var(--paper); font: 500 11px var(--mono); }
+      .contact-social span:last-child { color: var(--lime); font-size: 15px; }
+      .contact-orbit { position: absolute; width: min(62vw, 780px); aspect-ratio: 1; right: -11%; top: 7%; opacity: .55; }
+      .contact-orbit span { position: absolute; inset: 0; border: 1px solid rgba(202,215,109,.45); border-radius: 50%; transform: rotate(23deg) scaleY(.42); }
+      .contact-orbit span:nth-child(2) { transform: rotate(-31deg) scaleY(.42); border-color: rgba(196,93,59,.9); }
+      .contact-orbit span:nth-child(3) { inset: 38%; border: 0; background: var(--rust); transform: rotate(-8deg); }
+      .contact-footer-note { position: absolute; right: max(24px, calc((100vw - var(--max)) / 2)); bottom: 31px; color: rgba(244,239,230,.45); font: 10px/1.45 var(--mono); text-align: right; text-transform: uppercase; }
+      .site-footer { display: flex; justify-content: space-between; gap: 20px; padding: 23px max(24px, calc((100vw - var(--max)) / 2)); color: var(--ink-soft); font: 10px var(--mono); }
+
+      @media (max-width: 900px) {
+        .desktop-nav { margin-left: 0; gap: 21px; }
+        .hero { grid-template-columns: minmax(0, 1fr) 260px; }
+        .hero h1 { font-size: clamp(64px, 11vw, 110px); }
+        .about-grid, .stack-grid { gap: 60px; }
+        .case-card { grid-template-columns: 60px minmax(0, 1fr) 175px; gap: 15px; }
+        .case-card.case-featured { margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
       }
 
-      /* ── DARK THEME (default) ── */
-      :root,
-      [data-theme="dark"] {
-        --bg: #0d1117;
-        --surface: #161b22;
-        --surface2: #1c2230;
-        --border: #30363d;
-        --text: #e6edf3;
-        --muted: #8b949e;
-        --accent: #58a6ff;
-        --accent2: #7c5cd8;
-        --green: #3fb950;
-        --row-text: #c9d1d9;
-        --about-intro: #c9d1d9;
-        --nav-bg: rgba(13, 17, 23, 0.92);
-        --arch-bg: #0d1117;
-        --arch-box: #161b22;
-        --arch-box2: #1c2230;
-        --arch-stroke: #30363d;
-        --arch-text-muted: #8b949e;
-        --arch-text: #c9d1d9;
-        --metric-bg: rgba(63, 185, 80, 0.08);
-        --metric-border: rgba(63, 185, 80, 0.25);
+      @media (max-width: 680px) {
+        .site-header { height: 78px; padding: 0 18px; }
+        .wordmark-mark { width: 34px; height: 34px; }
+        .desktop-nav, .availability { display: none; }
+        .mobile-menu { position: fixed; inset: 78px 0 0; z-index: 30; display: flex; flex-direction: column; gap: 18px; padding: 45px 24px; background: var(--paper); transform: translateX(100%); visibility: hidden; transition: transform .3s ease, visibility 0s .3s; font: 500 30px var(--serif); }
+        .mobile-menu:target { transform: translateX(0); visibility: visible; transition: transform .3s ease; }
+        .menu-open { display: block; }
+        .menu-close { display: none; }
+        .site-header:has(.mobile-menu:target) .menu-open { display: none; }
+        .site-header:has(.mobile-menu:target) .menu-close { display: block; }
+        html:has(.mobile-menu:target) { overflow: hidden; }
+        .section-pad { padding-left: 18px; padding-right: 18px; }
+        .hero { min-height: auto; display: block; padding-top: 68px; padding-bottom: 92px; }
+        .hero h1 { font-size: clamp(70px, 21vw, 116px); }
+        .hero-intro { max-width: 320px; font-size: 16px; }
+        .hero-aside { min-height: auto; margin: 72px 0 34px; display: block; }
+        .hero-orbit { width: min(72vw, 320px); margin: 0 auto 22px; }
+        .aside-caption { padding-left: 10px; }
+        .scroll-cue { left: 18px; bottom: 30px; }
+        .signal-strip { display: grid; grid-template-columns: 1fr 1fr; padding: 0 18px; }
+        .signal-item { min-height: 95px; padding: 16px 11px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .signal-item:first-child { padding-left: 11px; }
+        .signal-item:nth-child(2) { border-right: 0; }
+        .signal-item:nth-child(3) { border-bottom: 0; }
+        .signal-item strong { font-size: 34px; }
+        .signal-note { min-height: 95px; padding: 27px 11px; border-bottom: 0; font-size: 12px; }
+        .about { padding-top: 89px; padding-bottom: 100px; }
+        .about-grid, .stack-grid { display: block; padding-top: 45px; }
+        .about-body { padding-top: 48px; }
+        .about h2, .work h2, .stack h2 { font-size: clamp(52px, 16vw, 78px); }
+        .lead-copy { font-size: 21px; }
+        .work { padding-bottom: 100px; }
+        .work-header { display: block; padding: 45px 0 43px; }
+        .work-header-note { margin-top: 27px; }
+        .case-card, .case-card.case-featured { display: block; padding: 27px 0 30px; margin: 0; }
+        .case-index { margin-bottom: 22px; }
+        .case-topline { display: block; line-height: 1.5; }
+        .case-topline span { display: block; }
+        .case-topline span:last-child { margin-top: 5px; text-align: left; }
+        .case-card h3 { font-size: 47px; }
+        .case-proof { grid-template-columns: 1fr 1fr; margin-top: 35px; padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+        .case-detail { display: block; }
+        .case-detail > div { margin-top: 18px; }
+        .stack { padding-bottom: 105px; }
+        .stack-heading > p:last-child { margin-top: 24px; }
+        .stack-groups { margin-top: 50px; }
+        .arch { padding: 10px; overflow-x: auto; }
+        .arch svg { min-width: 560px; }
+        .contact { min-height: 635px; }
+        .contact-inner { padding-top: 75px; }
+        .contact h2 { font-size: clamp(60px, 17vw, 100px); }
+        .contact-copy { max-width: 310px; }
+        .contact-actions { display: block; }
+        .contact-social { display: inline-flex; margin-top: 24px; }
+        .contact-orbit { width: 110vw; right: -45%; top: 35%; opacity: .42; }
+        .contact-footer-note { right: 18px; bottom: 26px; }
+        .site-footer { display: grid; grid-template-columns: 1fr 1fr; padding: 21px 18px; }
+        .site-footer span:nth-child(2) { text-align: right; }
+        .site-footer a { grid-column: 1 / -1; padding-top: 8px; border-top: 1px solid var(--line); }
       }
 
-      /* ── LIGHT THEME ── */
-      [data-theme="light"] {
-        --bg: #ffffff;
-        --surface: #f6f8fa;
-        --surface2: #eaeef2;
-        --border: #d0d7de;
-        --text: #1f2328;
-        --muted: #57606a;
-        --accent: #0969da;
-        --accent2: #7c5cd8;
-        --green: #1a7f37;
-        --row-text: #24292f;
-        --about-intro: #24292f;
-        --nav-bg: rgba(255, 255, 255, 0.92);
-        --arch-bg: #f6f8fa;
-        --arch-box: #ffffff;
-        --arch-box2: #eaeef2;
-        --arch-stroke: #d0d7de;
-        --arch-text-muted: #57606a;
-        --arch-text: #1f2328;
-        --metric-bg: rgba(26, 127, 55, 0.07);
-        --metric-border: rgba(26, 127, 55, 0.25);
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
       }
 
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
-        font-size: 15px;
-        line-height: 1.7;
-        transition:
-          background 0.25s,
-          color 0.25s;
-      }
-
-      /* NAV */
-      nav {
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        background: var(--nav-bg);
-        backdrop-filter: blur(8px);
-        border-bottom: 1px solid var(--border);
-        padding: 0 24px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        height: 56px;
-      }
-      .nav-brand {
-        font-weight: 700;
-        font-size: 16px;
-        color: var(--accent);
-        letter-spacing: -0.3px;
-      }
-      .nav-links {
-        display: flex;
-        gap: 28px;
-        list-style: none;
-      }
-      .nav-links a {
-        text-decoration: none;
-        color: var(--muted);
-        font-size: 14px;
-        transition: color 0.2s;
-      }
-      .nav-links a:hover {
-        color: var(--text);
-      }
-
-      /* SECTIONS */
-      section {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 80px 24px;
-      }
-      section + section {
-        border-top: 1px solid var(--border);
-      }
-
-      /* LABELS */
-      .label {
-        display: inline-block;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 1.2px;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 12px;
-      }
-
-      /* HERO */
-      #home {
-        position: relative;
-        overflow: hidden;
-        padding-top: 120px;
-        padding-bottom: 120px;
-      }
-      #home::before {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(
-          circle,
-          rgba(88, 166, 255, 0.1) 0%,
-          transparent 70%
-        );
-        z-index: -1;
-        pointer-events: none;
-      }
-
-      .hero-name .accent {
-        color: var(--accent);
-        text-shadow: 0 0 20px rgba(88, 166, 255, 0.3);
-      }
-      .hero-greeting {
-        font-size: 13px;
-        color: var(--muted);
-        margin-bottom: 12px;
-      }
-      .hero-name {
-        font-size: clamp(32px, 6vw, 52px);
-        font-weight: 800;
-        letter-spacing: -1px;
-        line-height: 1.15;
-        margin-bottom: 16px;
-      }
-      .hero-name .accent {
-        color: var(--accent);
-      }
-      .hero-role {
-        font-size: 18px;
-        color: var(--muted);
-        margin-bottom: 24px;
-        font-weight: 400;
-      }
-      .hero-desc {
-        font-size: 16px;
-        color: var(--row-text);
-        max-width: 560px;
-        margin-bottom: 36px;
-        line-height: 1.75;
-      }
-      .hero-ctas {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      .btn {
-        display: inline-block;
-        padding: 10px 22px;
-        border-radius: 6px;
-        font-size: 14px;
-        font-weight: 600;
-        text-decoration: none;
-        transition:
-          opacity 0.2s,
-          transform 0.15s;
-        cursor: pointer;
-      }
-      .btn:hover {
-        opacity: 0.88;
-        transform: translateY(-1px);
-      }
-      .btn-primary {
-        background: var(--accent);
-        color: #0d1117;
-      }
-      .btn-outline {
-        border: 1px solid var(--border);
-        color: var(--text);
-        background: var(--surface);
-      }
-      .btn-cv {
-        background: transparent;
-        border: 1px solid var(--border);
-        color: var(--text);
-      }
-      .btn-cv:hover {
-        background: var(--surface2);
-        border-color: var(--accent);
-        color: var(--text);
-      }
-
-      /* THEME TOGGLE */
-      .theme-toggle {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        padding: 5px 10px;
-        font-size: 13px;
-        color: var(--muted);
-        transition:
-          border-color 0.2s,
-          color 0.2s;
-        margin-left: 16px;
-        white-space: nowrap;
-      }
-      .theme-toggle:hover {
-        border-color: var(--accent);
-        color: var(--text);
-      }
-      .theme-toggle svg {
-        width: 14px;
-        height: 14px;
-        fill: currentColor;
-        flex-shrink: 0;
-      }
-      [data-theme="dark"] .icon-sun {
-        display: inline;
-      }
-      [data-theme="dark"] .icon-moon {
-        display: none;
-      }
-      [data-theme="light"] .icon-sun {
-        display: none;
-      }
-      [data-theme="light"] .icon-moon {
-        display: inline;
-      }
-
-      /* ABOUT */
-      .about-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-        margin-top: 28px;
-      }
-      .about-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 20px;
-      }
-      .about-card h4 {
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--accent);
-        margin-bottom: 6px;
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-      }
-      .about-card p {
-        font-size: 14px;
-        color: var(--muted);
-        line-height: 1.6;
-      }
-      .about-intro {
-        color: var(--about-intro);
-        font-size: 15px;
-        line-height: 1.75;
-        margin-top: 4px;
-      }
-
-      /* PROJECT FILTER */
-      .filter-bar {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        margin: 20px 0 0;
-      }
-      .filter-btn {
-        font-size: 12px;
-        font-weight: 600;
-        padding: 5px 14px;
-        border-radius: 20px;
-        border: 1px solid var(--border);
-        background: var(--surface);
-        color: var(--muted);
-        cursor: pointer;
-        transition:
-          border-color 0.18s,
-          color 0.18s,
-          background 0.18s;
-      }
-      .filter-btn:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-      .filter-btn.active {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #fff;
-      }
-      [data-theme="light"] .filter-btn.active {
-        color: #fff;
-      }
-      .project-card {
-        transition:
-          border-color 0.2s,
-          opacity 0.25s,
-          transform 0.25s;
-      }
-      .project-card.hidden {
-        display: none;
-      }
-
-      /* PROJECTS */
-      .projects-list {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        margin-top: 28px;
-      }
-      .project-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 28px;
-        transition: border-color 0.2s;
-      }
-      .project-card:hover {
-        border-color: var(--accent);
-      }
-      .project-header {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 16px;
-        flex-wrap: wrap;
-      }
-      .project-title {
-        font-size: 17px;
-        font-weight: 700;
-        color: var(--text);
-      }
-      .project-tags {
-        display: flex;
-        gap: 6px;
-        flex-wrap: wrap;
-      }
-      .sample-badge {
-        font-size: 10px;
-        font-weight: 700;
-        padding: 3px 10px;
-        border-radius: 20px;
-        background: rgba(240, 136, 62, 0.12);
-        border: 1px solid rgba(240, 136, 62, 0.35);
-        color: #f0883e;
-        text-transform: uppercase;
-        letter-spacing: 0.6px;
-        white-space: nowrap;
-      }
-      .tag {
-        font-size: 11px;
-        font-weight: 600;
-        padding: 3px 9px;
-        border-radius: 20px;
-        background: var(--surface2);
-        border: 1px solid var(--border);
-        color: var(--muted);
-        white-space: nowrap;
-      }
-      .project-rows {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-      .project-row {
-        display: flex;
-        gap: 10px;
-        font-size: 14px;
-        align-items: flex-start;
-      }
-      .row-bullets {
-        color: var(--row-text);
-        line-height: 1.6;
-        padding: 0;
-        margin: 0;
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-      .row-bullets li {
-        padding-left: 16px;
-        position: relative;
-        font-size: 13.5px;
-      }
-      .row-bullets li::before {
-        content: "•";
-        position: absolute;
-        left: 0;
-        color: var(--accent);
-        font-size: 14px;
-        line-height: 1.5;
-      }
-      .row-label {
-        min-width: 70px;
-        font-weight: 700;
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.6px;
-        padding-top: 2px;
-      }
-      .row-label.problem {
-        color: #f0883e;
-      }
-      .row-label.solution {
-        color: var(--accent);
-      }
-      .row-label.result {
-        color: var(--green);
-      }
-      .row-text {
-        color: var(--row-text);
-        line-height: 1.6;
-      }
-
-      /* METRICS STRIP */
-      .metrics-strip {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-top: 6px;
-      }
-      .metric {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        background: var(--metric-bg);
-        border: 1px solid var(--metric-border);
-        border-radius: 8px;
-        padding: 8px 14px;
-        min-width: 90px;
-      }
-      .metric-value {
-        font-size: 20px;
-        font-weight: 800;
-        color: var(--green);
-        line-height: 1.2;
-      }
-      .metric-label {
-        font-size: 11px;
-        color: var(--muted);
-        text-align: center;
-        margin-top: 2px;
-        line-height: 1.3;
-      }
-
-      .hero-stats {
-        display: flex;
-        gap: 32px;
-        margin-top: 40px;
-        flex-wrap: wrap;
-      }
-      .stat-item {
-        display: flex;
-        flex-direction: column;
-      }
-      .stat-value {
-        font-size: 28px;
-        font-weight: 800;
-        color: var(--accent);
-        line-height: 1.2;
-      }
-      .stat-label {
-        font-size: 13px;
-        color: var(--muted);
-        margin-top: 2px;
-      }
-      @media (max-width: 540px) {
-        .hero-stats { gap: 24px; }
-        .stat-value { font-size: 22px; }
-      }
-
-      .arch-diagram {
-        margin: 18px 0 4px;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        background: var(--arch-bg);
-        overflow: hidden;
-        transition: background 0.25s;
-      }
-
-      .flow-line {
-        stroke-dasharray: 220;
-        stroke-dashoffset: 220;
-        transition: none;
-      }
-      .arch-diagram.animated .flow-line {
-        animation: flowDraw 0.7s ease forwards;
-      }
-      .arch-diagram.animated .flow-line:nth-child(2) {
-        animation-delay: 0.15s;
-      }
-      .arch-diagram.animated .flow-line:nth-child(3) {
-        animation-delay: 0.3s;
-      }
-      .arch-diagram.animated .flow-line:nth-child(4) {
-        animation-delay: 0.45s;
-      }
-      .arch-diagram.animated .flow-line:nth-child(5) {
-        animation-delay: 0.6s;
-      }
-      .arch-diagram.animated .flow-line:nth-child(6) {
-        animation-delay: 0.75s;
-      }
-      @keyframes flowDraw {
-        to {
-          stroke-dashoffset: 0;
-        }
-      }
-      /* Pulse on the animated arrow dots */
-      .flow-dot {
-        opacity: 0;
-      }
-      .arch-diagram.animated .flow-dot {
-        animation: dotPop 0.3s ease 0.9s forwards;
-      }
-      @keyframes dotPop {
-        to {
-          opacity: 1;
-        }
-      }
-      .arch-label {
-        font-size: 11px;
-        color: var(--muted);
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        padding: 8px 14px 0;
-        font-weight: 600;
-      }
-
-      /* SKILLS */
-      .skills-groups {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
-        margin-top: 28px;
-      }
-      .skill-group {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 20px;
-      }
-      .skill-group h4 {
-        font-size: 12px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        color: var(--accent2);
-        margin-bottom: 12px;
-      }
-      .skill-pills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .pill {
-        font-size: 13px;
-        padding: 4px 12px;
-        background: var(--surface2);
-        border: 1px solid var(--border);
-        border-radius: 4px;
-        color: var(--text);
-      }
-
-      /* CONTACT */
-      .contact-intro {
-        color: var(--row-text);
-        font-size: 15px;
-        max-width: 500px;
-        margin-top: 8px;
-        margin-bottom: 28px;
-      }
-      .contact-links {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      .contact-link {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 12px 18px;
-        text-decoration: none;
-        color: var(--text);
-        font-size: 14px;
-        font-weight: 500;
-        transition:
-          border-color 0.2s,
-          background 0.2s;
-      }
-      .contact-link:hover {
-        border-color: var(--accent);
-        background: var(--surface2);
-      }
-      .contact-icon {
-        width: 18px;
-        height: 18px;
-        fill: var(--accent);
-        flex-shrink: 0;
-      }
-
-      /* Added Fade-In Animation */
-      section {
-        opacity: 0;
-        transform: translateY(20px);
-        transition: all 0.6s ease-out;
-      }
-      section.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      .hero-ctas {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-
-      .copy-feedback {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        background: var(--green);
-        color: #fff;
-        padding: 10px 18px;
-        border-radius: 8px;
-        font-size: 13px;
-        font-weight: 600;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-        display: none;
-        animation: fadeIn 0.3s;
-      }
-
-      .menu-toggle {
-        display: none;
-        background: none;
-        border: none;
-        color: var(--text);
-        cursor: pointer;
-        padding: 8px;
-      }
-
-      .pill-learning {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        border-style: dashed;
-        opacity: 0.85;
-      }
-      .pill-tag {
-        font-size: 10px;
-        padding: 1px 6px;
-        border-radius: 20px;
-        background: rgba(240,136,62,0.15);
-        color: #f0883e;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
-        font-weight: 700;
-      }
-      .menu-toggle svg { width: 24px; height: 24px; }
-
-      @media (max-width: 600px) {
-        .menu-toggle { display: block; }
-
-        .nav-links {
-          display: none;
-          position: absolute;
-          top: 56px;
-          left: 0;
-          width: 100%;
-          background: var(--nav-bg);
-          flex-direction: column;
-          gap: 0;
-          border-bottom: 1px solid var(--border);
-          padding: 10px 0;
-          backdrop-filter: blur(10px);
-        }
-
-        .nav-links.active {
-          display: flex;
-        }
-
-        .nav-links li { width: 100%; }
-
-        .nav-links a {
-          display: block;
-          padding: 15px 24px;
-          width: 100%;
-          font-size: 16px;
-        }
-
-        .nav-brand { font-size: 14px; }
-
-        #home { padding-top: 80px; }
-      }
-
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-
-      /* FOOTER */
-      footer {
-        text-align: center;
-        font-size: 12px;
-        color: var(--muted);
-        padding: 28px 24px;
-        border-top: 1px solid var(--border);
-      }
-
-      @media (max-width: 540px) {
-        .about-grid,
-        .skills-groups {
-          grid-template-columns: 1fr;
-        }
-        .hero-ctas {
-          flex-direction: column;
-        }
-        .btn {
-          text-align: center;
-        }
-        nav {
-          padding: 0 16px;
-        }
-        .nav-links {
-          gap: 16px;
-        }
-        .theme-toggle span {
-          display: none;
-        }
-      }
     </style>
   </head>
   <body>
-    <nav>
-      <span class="nav-brand">diah</span>
-      <div style="display: flex; align-items: center; gap: 0">
-        <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
+    <div class="grain" aria-hidden="true"></div>
 
-        <!-- Nav Links -->
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-
-        <button class="theme-toggle" id="themeToggle">
-          <svg class="icon-sun" viewBox="0 0 24 24"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-13V2m0 20v-1m-8-8H2m20 0h-1m-2.78-7.07l.71-.71M4.93 19.07l.71-.71m12.72 0l.71.71M4.93 4.93l.71.71"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <span id="themeLabel">Light</span>
-        </button>
+    <header class="site-header" id="top">
+      <a class="wordmark" href="#top" aria-label="Diah Fitrianingrum, back to top">
+        <span class="wordmark-mark">df</span>
+        <span class="wordmark-name">diah<br />fitrianingrum</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-meta">
+        <span class="availability"><span class="availability-dot"></span> Open to thoughtful work</span>
+        <a class="menu-toggle menu-open" href="#mobile-menu" aria-label="Open menu"><span></span><span></span></a>
+        <a class="menu-toggle menu-close" href="#menu-closed" aria-label="Close menu"><span></span><span></span></a>
       </div>
-    </nav>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+        <a href="Diah-Fitrianingrum-CV.pdf" target="_blank" rel="noopener">CV ↗</a>
+      </nav>
+    </header>
 
-    <section id="home">
-      <h1 class="hero-name"><span class="accent">Diah Fitirianingrum</span></h1>
-      <p class="hero-role">Full-Stack Developer &amp; Integration Engineer</p>
-      <p class="hero-desc">
-        I connect enterprise systems that used to run in isolation. My focus is middleware integration for 
-        logistics and port terminal operations.
-      </p>
-      <div class="hero-ctas">
-        <a href="#projects" class="btn btn-primary">View Projects</a>
-
-        <a href="Diah-Fitrianingrum-CV.pdf" target="_blank" rel="noopener" class="btn btn-cv">
-          <svg
-            style="
-              width: 14px;
-              height: 14px;
-              vertical-align: middle;
-              margin-right: 6px;
-            "
-            fill="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
-          </svg>
-          Download CV
-        </a>
-
-        <a href="#contact" class="btn btn-outline">Contact Me</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-item">
-          <span class="stat-value">4+</span>
-          <span class="stat-label">Years Experience</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value">10+</span>
-          <span class="stat-label">Integration Gateways</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value">0</span>
-          <span class="stat-label">Downtime Migration</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="about">
-      <span class="label">About</span>
-      <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 12px">
-        About Me
-      </h2>
-      <p class="about-intro">
-        4+ years building enterprise middleware for port terminals and logistics
-        platforms. I take systems that used to depend on manual handoffs and
-        connect them so data moves automatically, without the errors that come
-        from someone re-typing the same numbers twice.
-      </p>
-      <div class="about-grid">
-        <div class="about-card">
-          <h4>Core Focus</h4>
-          <p>
-            Middleware integration, API orchestration, and data-flow automation
-            across enterprise systems.
-          </p>
-        </div>
-        <div class="about-card">
-          <h4>Domain</h4>
-          <p>
-            Port terminal, logistics, customs, and ERP systems primarily within
-            IBM &amp; SAP environments.
-          </p>
-        </div>
-        <div class="about-card">
-          <h4>How I Work</h4>
-          <p>
-            I build the simplest solution that holds up in production, and add
-            complexity only when the problem actually calls for it.
-          </p>
-        </div>
-        <div class="about-card">
-          <h4>Education</h4>
-          <p>
-            Currently studying at Universitas Terbuka while running professional
-            projects in parallel.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <span class="label">Projects</span>
-      <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 4px">
-        Selected Work
-      </h2>
-      <p style="color: var(--muted); font-size: 14px; margin-bottom: 4px">
-        Case studies from real enterprise integration work. Each one covers the
-        problem, what I built, and the measured result.
-      </p>
-      <p
-        style="
-          color: var(--muted);
-          font-size: 12px;
-          font-style: italic;
-          margin-bottom: 0;
-        "
-      >
-        * Written from professional experience. Client names are anonymized;
-        implementation details are accurate.
-      </p>
-
-      <!-- FILTER BAR -->
-      <div class="filter-bar" id="filterBar">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="ibm-ace">IBM ACE</button>
-        <button class="filter-btn" data-filter="database">Database Sync</button>
-        <button class="filter-btn" data-filter="api-gateway">
-          API Gateway
-        </button>
-      </div>
-
-      <div class="projects-list" id="projectsList">
-        <div class="project-card" data-category="ibm-ace">
-          <div class="project-header">
-            <span class="project-title"
-              >SOAP Integration Truck Activity System</span
-            >
-            <div class="project-tags">
-              <span class="sample-badge">Sample</span>
-              <span class="tag">IBM ACE</span>
-              <span class="tag">SOAP/XML</span>
-              <span class="tag">ESQL</span>
-            </div>
+    <main>
+      <section class="hero section-pad" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Jakarta · Indonesia</p>
+          <h1 id="hero-title">I make<br /><em>systems</em><br />speak.</h1>
+          <p class="hero-intro">Middleware Engineer working with IBM ACE, ESQL, API gateways, and Node.js to keep logistics and port operations moving.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#work">See selected work <span>↘</span></a>
+            <a class="text-link" href="Diah-Fitrianingrum.pdf" target="_blank" rel="noopener">Download CV <span>↗</span></a>
           </div>
-          <!-- Architecture diagram: SOAP Truck Integration -->
-          <div class="arch-diagram" id="diag1">
-            <p class="arch-label">Architecture Flow</p>
-            <svg
-              viewBox="0 0 680 130"
-              xmlns="http://www.w3.org/2000/svg"
-              style="width: 100%; display: block; padding: 12px 14px 14px"
-            >
-              <defs>
-                <marker
-                  id="arr"
-                  markerWidth="7"
-                  markerHeight="7"
-                  refX="5"
-                  refY="3.5"
-                  orient="auto"
-                >
-                  <polygon points="0 0, 7 3.5, 0 7" fill="#58a6ff" />
-                </marker>
-              </defs>
-              <!-- Gate System -->
-              <rect
-                x="4"
-                y="30"
-                width="120"
-                height="70"
-                rx="6"
-                fill="var(--arch-box)"
-                stroke="var(--arch-stroke)"
-                stroke-width="1.2"
-              />
-              <text
-                x="64"
-                y="56"
-                text-anchor="middle"
-                fill="var(--arch-text-muted)"
-                font-size="10"
-                font-family="system-ui,sans-serif"
-              >
-                Gate System
-              </text>
-              <text
-                x="64"
-                y="72"
-                text-anchor="middle"
-                fill="var(--arch-text)"
-                font-size="11"
-                font-weight="bold"
-                font-family="system-ui,sans-serif"
-              >
-                Truck Activity
-              </text>
-              <text
-                x="64"
-                y="87"
-                text-anchor="middle"
-                fill="var(--arch-text-muted)"
-                font-size="9.5"
-                font-family="system-ui,sans-serif"
-              >
-                (In / Out)
-              </text>
-
-              <!-- Arrow 1 (animated) -->
-              <line
-                class="flow-line"
-                x1="124"
-                y1="65"
-                x2="168"
-                y2="65"
-                stroke="#58a6ff"
-                stroke-width="1.8"
-                marker-end="url(#arr)"
-                stroke-linecap="round"
-              />
-              <text
-                x="146"
-                y="57"
-                text-anchor="middle"
-                fill="var(--arch-text-muted)"
-                font-size="9"
-                font-family="system-ui,sans-serif"
-              >
-                SOAP/XML
-              </text>
-
-              <!-- IBM ACE box -->
-              <rect
-                x="168"
-                y="18"
-                width="160"
-                height="94"
-                rx="6"
-                fill="var(--arch-box2)"
-                stroke="#58a6ff"
-                stroke-width="1.4"
-              />
-              <text
-                x="248"
-                y="40"
-                text-anchor="middle"
-                fill="#58a6ff"
-                font-size="10"
-                font-weight="700"
-                font-family="system-ui,sans-serif"
-              >
-                IBM ACE
-              </text>
-              <rect
-                x="180"
-                y="48"
-                width="136"
-                height="22"
-                rx="4"
-                fill="var(--arch-box)"
-                stroke="var(--arch-stroke)"
-                stroke-width="1"
-              />
-              <text
-                x="248"
-                y="63"
-                text-anchor="middle"
-                fill="var(--arch-text)"
-                font-size="9.5"
-                font-family="system-ui,sans-serif"
-              >
-                TruckGateEventPublisher
-              </text>
-              <rect
-                x="180"
-                y="76"
-                width="136"
-                height="22"
-                rx="4"
-                fill="var(--arch-box)"
-                stroke="var(--arch-stroke)"
-                stroke-width="1"
-              />
-              <text
-                x="248"
-                y="91"
-                text-anchor="middle"
-                fill="var(--arch-text)"
-                font-size="9.5"
-                font-family="system-ui,sans-serif"
-              >
-                TruckStatusReceiver
-              </text>
-
-              <!-- Arrow 2 (animated) -->
-              <line
-                class="flow-line"
-                x1="328"
-                y1="65"
-                x2="372"
-                y2="65"
-                stroke="#58a6ff"
-                stroke-width="1.8"
-                marker-end="url(#arr)"
-                stroke-linecap="round"
-              />
-              <text
-                x="350"
-                y="57"
-                text-anchor="middle"
-                fill="var(--arch-text-muted)"
-                font-size="9"
-                font-family="system-ui,sans-serif"
-              >
-                ESQL Map
-              </text>
-
-              <!-- Central Platform -->
-              <rect
-                x="372"
-                y="30"
-                width="130"
-                height="70"
-                rx="6"
-                fill="var(--arch-box)"
-                stroke="var(--arch-stroke)"
-                stroke-width="1.2"
-              />
-              <text
-                x="437"
-                y="56"
-                text-anchor="middle"
-                fill="var(--arch-text-muted)"
-                font-size="10"
-                font-family="system-ui,sans-serif"
-              >
-                Port Operations Hub
-              </text>
-              <text
-                x="437"
-                y="72"
-                text-anchor="middle"
-                fill="var(--arch-text)"
-                font-size="11"
-                font-weight="bold"
-                font-family="system-ui,sans-serif"
-              >
-                Integration Hub
-              </text>
-              <text
-                x="437"
-                y="87"
-                text-anchor="middle"
-                fill="#3fb950"
-                font-size="9.5"
-                font-family="system-ui,sans-serif"
-              >
-                Real-time sync
-              </text>
-
-              <!-- Arrow 3 (animated) -->
-              <line
-                class="flow-line"
-                x1="502"
-                y1="65"
-                x2="546"
-                y2="65"
-                stroke="#58a6ff"
-                stroke-width="1.8"
-                marker-end="url(#arr)"
-                stroke-linecap="round"
-              />
-
-              <!-- Oracle DB -->
-              <rect
-                x="546"
-                y="30"
-                width="126"
-                height="70"
-                rx="6"
-                fill="var(--arch-box)"
-                stroke="var(--arch-stroke)"
-                stroke-width="1.2"
-              />
-              <text
-                x="609"
-                y="56"
-                text-anchor="middle"
-                fill="var(--arch-text-muted)"
-                font-size="10"
-                font-family="system-ui,sans-serif"
-              >
-                Oracle DB
-              </text>
-              <text
-                x="609"
-                y="72"
-                text-anchor="middle"
-                fill="var(--arch-text)"
-                font-size="11"
-                font-weight="bold"
-                font-family="system-ui,sans-serif"
-              >
-                Persisted
-              </text>
-              <text
-                x="609"
-                y="87"
-                text-anchor="middle"
-                fill="var(--arch-text-muted)"
-                font-size="9.5"
-                font-family="system-ui,sans-serif"
-              >
-                Terminal Operations DB
-              </text>
-            </svg>
+        </div>
+        <div class="hero-aside">
+          <div class="hero-orbit" aria-hidden="true">
+            <span class="orbit-ring orbit-ring-one"></span>
+            <span class="orbit-ring orbit-ring-two"></span>
+            <span class="orbit-node node-one">API</span>
+            <span class="orbit-node node-two">DB</span>
+            <span class="orbit-node node-three">XML</span>
+            <span class="orbit-core">df</span>
           </div>
+          <p class="aside-caption">A small note from the middle layer.<br /><span>Good integration is quiet. You notice it when it works.</span></p>
+        </div>
+        <div class="scroll-cue" aria-hidden="true"><span>Scroll to connect</span><span class="scroll-line"></span></div>
+      </section>
 
-          <div class="project-rows">
-            <div class="project-row">
-              <span class="row-label problem">Problem</span>
-              <ul class="row-bullets">
-                <li>
-                  Gate system (in-gate, out-gate, weighbridge) ran in complete
-                  isolation from the central integration hub
-                </li>
-                <li>
-                  Operators manually re-keyed every truck event, hundreds of
-                  trips a day, causing 5–15 min data lag
-                </li>
-                <li>
-                  Billing, yard planning, and customs all operated on stale
-                  truck status data
-                </li>
-              </ul>
-            </div>
-            <div class="project-row">
-              <span class="row-label solution">Solution</span>
-              <ul class="row-bullets">
-                <li>
-                  Built a bidirectional SOAP layer on
-                  <strong style="color: var(--text)">IBM ACE</strong>:
-                  <strong style="color: var(--text)">OutboundGateFlow</strong>
-                  pushes gate events to the hub,
-                  <strong style="color: var(--text)">InboundStatusFlow</strong>
-                  handles hub acknowledgements back to the gate system
-                </li>
-                <li>
-                  ESQL handles field mapping, type casting, conditional routing,
-                  and malformed-payload error paths
-                </li>
-              </ul>
-            </div>
-            <div class="project-row">
-              <span class="row-label result">Result</span>
-              <ul class="row-bullets">
-                <li>
-                  Manual re-entry eliminated. Gate events now propagate in under
-                  5 seconds
-                </li>
-                <li>
-                  Billing and yard ops gained real-time truck status; data-lag
-                  disputes dropped to zero
-                </li>
-              </ul>
-            </div>
+      <section class="signal-strip" aria-label="Experience highlights">
+        <div class="signal-item"><strong>04<span>+</span></strong><span>years<br />experience</span></div>
+        <div class="signal-item"><strong>10<span>+</span></strong><span>integration<br />gateways</span></div>
+        <div class="signal-item"><strong>00</strong><span>downtime<br />migration</span></div>
+        <div class="signal-note">systems thinking<br /><span>with human edges</span></div>
+      </section>
+
+      <section class="about section-pad" id="about" aria-labelledby="about-title">
+        <div class="section-label"><span>About / the middle layer</span></div>
+        <div class="about-grid">
+          <div class="about-heading">
+            <p class="eyebrow accent-eyebrow">Not just moving data.</p>
+            <h2 id="about-title">I make the<br /><em>in-between</em><br />work better.</h2>
           </div>
-          <div class="metrics-strip">
-            <div class="metric">
-              <span class="metric-value">&lt;5s</span
-              ><span class="metric-label"
-                >end-to-end propagation (was 5–15 min)</span
-              >
-            </div>
-            <div class="metric">
-              <span class="metric-value">100%</span
-              ><span class="metric-label">manual re-entry eliminated</span>
-            </div>
-            <div class="metric">
-              <span class="metric-value">2 flows</span
-              ><span class="metric-label"
-                >bidirectional Outbound &amp; Inbound</span
-              >
+          <div class="about-body">
+            <p class="lead-copy">For 4+ years, I’ve been building the connective tissue behind port terminals, logistics platforms, and enterprise operations.</p>
+            <p>That means translating between old and new, SOAP and REST, the thing the operator sees and the thing the database remembers. I take systems that depended on manual handoffs and connect them so data moves on its own, without the errors that come from re-typing the same numbers twice.</p>
+            <div class="principles">
+              <div class="principle"><div><strong>Trace the real flow</strong><p>Start with how work actually moves, not how the diagram says it should.</p></div></div>
+              <div class="principle"><div><strong>Keep the contract clear</strong><p>Good mapping and dependable error paths make complex systems easier to live with.</p></div></div>
+              <div class="principle"><div><strong>Add only useful complexity</strong><p>The simplest solution that holds up in production is usually the best one.</p></div></div>
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="project-card" data-category="database">
-          <div class="project-header">
-            <span class="project-title"
-              >Staging Table Sync Oracle Database Strategy</span
-            >
-            <div class="project-tags">
-              <span class="sample-badge">Sample</span>
-              <span class="tag">Oracle DB</span>
-              <span class="tag">IBM ACE</span>
-              <span class="tag">ESQL</span>
-              <span class="tag">MERGE/UPSERT</span>
-            </div>
+      <section class="work section-pad" id="work" aria-labelledby="work-title">
+        <div class="section-label"><span>Selected work / case studies</span></div>
+        <div class="work-header">
+          <div>
+            <p class="eyebrow accent-eyebrow">Built for the messy middle</p>
+            <h2 id="work-title">Work that moves<br /><em>more than data.</em></h2>
           </div>
-          <div class="project-rows">
-            <div class="project-row">
-              <span class="row-label problem">Problem</span>
-              <ul class="row-bullets">
-                <li>
-                  3 upstream services (vessel schedules, container tracking,
-                  berth plans) all used plain INSERT into one shared staging
-                  table
-                </li>
-                <li>
-                  After weeks of operation: thousands of duplicate rows, stale
-                  records, dashboards running dedup on every query
-                </li>
-              </ul>
+          <p class="work-header-note">Three case studies from enterprise integration work: the problem, what I built, and the result. Written from professional experience, with client names anonymized.</p>
+        </div>
+
+        <div class="case-list">
+          <article class="case-card case-featured">
+            <div class="case-index">01</div>
+            <div class="case-main">
+              <div class="case-topline"><span>IBM ACE · SOAP / XML · ESQL</span><span>Port terminal</span></div>
+              <h3>Truck activity,<br /><em>without the wait.</em></h3>
+              <p class="case-summary">A bidirectional integration layer that turned isolated gate events into live operational context.</p>
+              <details class="case-more">
+                <summary class="case-toggle"><span class="toggle-text"><span class="t-closed">Read the case</span><span class="t-open">Close the case</span></span><span class="toggle-icon" aria-hidden="true">↘</span></summary>
+                <figure class="arch">
+                  <figcaption>Architecture flow</figcaption>
+                  <svg role="img" aria-label="Gate system sends SOAP/XML to IBM ACE, which syncs to the Port Operations Hub and Oracle DB" viewBox="0 0 680 130" xmlns="http://www.w3.org/2000/svg" > <defs> <marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto" > <polygon points="0 0, 7 3.5, 0 7" fill="var(--rust)" /> </marker> </defs> <!-- Gate System --> <rect x="4" y="30" width="120" height="70" rx="6" fill="var(--arch-box)" stroke="var(--arch-stroke)" stroke-width="1.2" /> <text x="64" y="56" text-anchor="middle" fill="var(--arch-text-muted)" font-size="10" font-family="DM Sans,sans-serif" > Gate System </text> <text x="64" y="72" text-anchor="middle" fill="var(--arch-text)" font-size="11" font-weight="bold" font-family="DM Sans,sans-serif" > Truck Activity </text> <text x="64" y="87" text-anchor="middle" fill="var(--arch-text-muted)" font-size="9.5" font-family="DM Sans,sans-serif" > (In / Out) </text> <!-- Arrow 1 (animated) --> <line class="flow-line" x1="124" y1="65" x2="168" y2="65" stroke="var(--rust)" stroke-width="1.8" marker-end="url(#arr)" stroke-linecap="round" /> <text x="146" y="57" text-anchor="middle" fill="var(--arch-text-muted)" font-size="9" font-family="DM Sans,sans-serif" > SOAP/XML </text> <!-- IBM ACE box --> <rect x="168" y="18" width="160" height="94" rx="6" fill="var(--arch-box2)" stroke="var(--rust)" stroke-width="1.4" /> <text x="248" y="40" text-anchor="middle" fill="var(--rust)" font-size="10" font-weight="700" font-family="DM Sans,sans-serif" > IBM ACE </text> <rect x="180" y="48" width="136" height="22" rx="4" fill="var(--arch-box)" stroke="var(--arch-stroke)" stroke-width="1" /> <text x="248" y="63" text-anchor="middle" fill="var(--arch-text)" font-size="9.5" font-family="DM Sans,sans-serif" > TruckGateEventPublisher </text> <rect x="180" y="76" width="136" height="22" rx="4" fill="var(--arch-box)" stroke="var(--arch-stroke)" stroke-width="1" /> <text x="248" y="91" text-anchor="middle" fill="var(--arch-text)" font-size="9.5" font-family="DM Sans,sans-serif" > TruckStatusReceiver </text> <!-- Arrow 2 (animated) --> <line class="flow-line" x1="328" y1="65" x2="372" y2="65" stroke="var(--rust)" stroke-width="1.8" marker-end="url(#arr)" stroke-linecap="round" /> <text x="350" y="57" text-anchor="middle" fill="var(--arch-text-muted)" font-size="9" font-family="DM Sans,sans-serif" > ESQL Map </text> <!-- Central Platform --> <rect x="372" y="30" width="130" height="70" rx="6" fill="var(--arch-box)" stroke="var(--arch-stroke)" stroke-width="1.2" /> <text x="437" y="56" text-anchor="middle" fill="var(--arch-text-muted)" font-size="10" font-family="DM Sans,sans-serif" > Port Operations Hub </text> <text x="437" y="72" text-anchor="middle" fill="var(--arch-text)" font-size="11" font-weight="bold" font-family="DM Sans,sans-serif" > Integration Hub </text> <text x="437" y="87" text-anchor="middle" fill="var(--rust-dark)" font-size="9.5" font-family="DM Sans,sans-serif" > Real-time sync </text> <!-- Arrow 3 (animated) --> <line class="flow-line" x1="502" y1="65" x2="546" y2="65" stroke="var(--rust)" stroke-width="1.8" marker-end="url(#arr)" stroke-linecap="round" /> <!-- Oracle DB --> <rect x="546" y="30" width="126" height="70" rx="6" fill="var(--arch-box)" stroke="var(--arch-stroke)" stroke-width="1.2" /> <text x="609" y="56" text-anchor="middle" fill="var(--arch-text-muted)" font-size="10" font-family="DM Sans,sans-serif" > Oracle DB </text> <text x="609" y="72" text-anchor="middle" fill="var(--arch-text)" font-size="11" font-weight="bold" font-family="DM Sans,sans-serif" > Persisted </text> <text x="609" y="87" text-anchor="middle" fill="var(--arch-text-muted)" font-size="9.5" font-family="DM Sans,sans-serif" > Terminal Operations DB </text> </svg>
+                </figure>
+                <div class="case-detail">
+                  <div><span class="detail-label">THE PROBLEM</span><p>Gate systems (in-gate, out-gate, weighbridge) ran in isolation from the central hub. Operators re-keyed hundreds of truck events a day, with a 5–15 minute lag that left billing, yard planning, and customs on stale status data.</p></div>
+                  <div><span class="detail-label">THE SOLUTION</span><p>Built OutboundGateFlow to push gate events to the hub and InboundStatusFlow to handle acknowledgements back, on IBM ACE. ESQL covers mapping, type casting, conditional routing, and malformed-payload error paths.</p></div>
+                  <div><span class="detail-label">THE RESULT</span><p>Events now propagate in under 5 seconds. Manual re-entry is gone, and data-lag disputes between billing and yard ops dropped to zero.</p></div>
+                </div>
+              </details>
             </div>
-            <div class="project-row">
-              <span class="row-label solution">Solution</span>
-              <ul class="row-bullets">
-                <li>
-                  Mutable records (e.g. vessel ETAs) →
-                  <strong style="color: var(--text)">MERGE INTO</strong> keyed
-                  on business identifiers
-                </li>
-                <li>
-                  Full-snapshot data (e.g. daily berth plans) →
-                  <strong style="color: var(--text)"
-                    >DELETE + bulk INSERT</strong
-                  >
-                  in a single transaction
-                </li>
-                <li>
-                  All sync flows orchestrated via IBM ACE ESQL on schedule
-                </li>
-              </ul>
+            <div class="case-proof"><span class="proof-value">&lt;5s</span><span>event propagation<br />(was 5–15 min)</span><i></i><span class="proof-value">100%</span><span>manual re-entry<br />eliminated</span></div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-index">02</div>
+            <div class="case-main">
+              <div class="case-topline"><span>Oracle · IBM ACE · ESQL</span><span>Data consistency</span></div>
+              <h3>The table that<br /><em>stopped growing.</em></h3>
+              <p class="case-summary">A sync strategy that gave mutable records and full snapshots the right kind of update.</p>
+              <details class="case-more">
+                <summary class="case-toggle"><span class="toggle-text"><span class="t-closed">Read the case</span><span class="t-open">Close the case</span></span><span class="toggle-icon" aria-hidden="true">↘</span></summary>
+                <div class="case-detail">
+                  <div><span class="detail-label">THE PROBLEM</span><p>Three upstream services (vessel schedules, container tracking, berth plans) all did plain INSERTs into one shared staging table. After a few weeks: thousands of duplicate rows, stale records, and dashboards deduplicating on every query.</p></div>
+                  <div><span class="detail-label">THE SOLUTION</span><p>MERGE INTO on business identifiers for mutable records such as vessel ETAs. DELETE + bulk INSERT in a single transaction for full snapshots such as daily berth plans. All of it scheduled through IBM ACE flows.</p></div>
+                  <div><span class="detail-label">THE RESULT</span><p>Duplicates dropped to zero and the table stopped growing without bound. Downstream queries run roughly twice as fast, with no in-query dedup logic left.</p></div>
+                </div>
+              </details>
             </div>
-            <div class="project-row">
-              <span class="row-label result">Result</span>
-              <ul class="row-bullets">
-                <li>
-                  Duplicate records dropped to 0; table size stabilized with no
-                  unbounded growth
-                </li>
-                <li>
-                  Downstream query time roughly 2× faster. No more in-query
-                  dedup logic needed
-                </li>
-              </ul>
+            <div class="case-proof"><span class="proof-value">0</span><span>duplicate records<br />post-sync</span><i></i><span class="proof-value">~2×</span><span>faster downstream<br />query time</span></div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-index">03</div>
+            <div class="case-main">
+              <div class="case-topline"><span>Kong · IBM API Connect</span><span>API governance</span></div>
+              <h3>One gateway<br /><em>for 30+ APIs.</em></h3>
+              <p class="case-summary">A shared gateway for authentication, rate limiting, routing, and API onboarding across IBM ACE, Node.js, and legacy services.</p>
+              <details class="case-more">
+                <summary class="case-toggle"><span class="toggle-text"><span class="t-closed">Read the case</span><span class="t-open">Close the case</span></span><span class="toggle-icon" aria-hidden="true">↘</span></summary>
+                <figure class="arch">
+                  <figcaption>Architecture flow</figcaption>
+                  <svg role="img" aria-label="Web, mobile and third-party clients go through Kong and IBM API Connect to backend services" viewBox="0 0 680 148" xmlns="http://www.w3.org/2000/svg" > <defs> <marker id="arr2" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto" > <polygon points="0 0, 7 3.5, 0 7" fill="var(--rust)" /> </marker> <marker id="arr2d" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto" > <polygon points="0 0, 7 3.5, 0 7" fill="var(--arch-stroke)" /> </marker> </defs> <!-- Consumers column --> <rect x="4" y="14" width="106" height="28" rx="5" fill="var(--arch-box)" stroke="var(--arch-stroke)" stroke-width="1.2" /> <text x="57" y="32" text-anchor="middle" fill="var(--arch-text)" font-size="10" font-family="DM Sans,sans-serif" > Web App </text> <rect x="4" y="52" width="106" height="28" rx="5" fill="var(--arch-box)" stroke="var(--arch-stroke)" stroke-width="1.2" /> <text x="57" y="70" text-anchor="middle" fill="var(--arch-text)" font-size="10" font-family="DM Sans,sans-serif" > Mobile App </text> <rect x="4" y="90" width="106" height="28" rx="5" fill="var(--arch-box)" stroke="var(--arch-stroke)" stroke-width="1.2" /> <text x="57" y="108" text-anchor="middle" fill="var(--arch-text)" font-size="10" font-family="DM Sans,sans-serif" > 3rd Party Client </text> <text x="57" y="136" text-anchor="middle" fill="var(--arch-text-muted)" font-size="9.5" font-family="DM Sans,sans-serif" > Consumers </text> <!-- Arrows to gateway (animated) --> <line class="flow-line" x1="110" y1="28" x2="184" y2="60" stroke="var(--rust)" stroke-width="1.6" marker-end="url(#arr2)" stroke-linecap="round" /> <line class="flow-line" x1="110" y1="66" x2="184" y2="66" stroke="var(--rust)" stroke-width="1.6" marker-end="url(#arr2)" stroke-linecap="round" /> <line class="flow-line" x1="110" y1="104" x2="184" y2="72" stroke="var(--rust)" stroke-width="1.6" marker-end="url(#arr2)" stroke-linecap="round" /> <!-- Kong + APIC --> <rect x="186" y="28" width="158" height="76" rx="6" fill="var(--arch-box2)" stroke="var(--rust)" stroke-width="1.4" /> <text x="265" y="50" text-anchor="middle" fill="var(--rust)" font-size="10" font-weight="700" font-family="DM Sans,sans-serif" > API Gateway Layer </text> <rect x="196" y="57" width="66" height="34" rx="4" fill="var(--arch-box)" stroke="var(--arch-stroke)" stroke-width="1" /> <text x="229" y="72" text-anchor="middle" fill="var(--arch-text)" font-size="9.5" font-family="DM Sans,sans-serif" > Kong </text> <text x="229" y="84" text-anchor="middle" fill="var(--arch-text-muted)" font-size="8.5" font-family="DM Sans,sans-serif" > Rate limit / Auth </text> <rect x="272" y="57" width="64" height="34" rx="4" fill="var(--arch-box)" stroke="var(--arch-stroke)" stroke-width="1" /> <text x="304" y="72" text-anchor="middle" fill="var(--arch-text)" font-size="9.5" font-family="DM Sans,sans-serif" > IBM APIC </text> <text x="304" y="84" text-anchor="middle" fill="var(--arch-text-muted)" font-size="8.5" font-family="DM Sans,sans-serif" > Lifecycle Mgmt </text> <!-- Arrows to services (animated) --> <line class="flow-line" x1="344" y1="46" x2="406" y2="30" stroke="var(--rust)" stroke-width="1.6" marker-end="url(#arr2)" stroke-linecap="round" /> <line class="flow-line" x1="344" y1="66" x2="406" y2="66" stroke="var(--rust)" stroke-width="1.6" marker-end="url(#arr2)" stroke-linecap="round" /> <line class="flow-line" x1="344" y1="86" x2="406" y2="100" stroke="var(--rust)" stroke-width="1.6" marker-end="url(#arr2)" stroke-linecap="round" /> <!-- Backend Services --> <rect x="408" y="14" width="120" height="28" rx="5" fill="var(--arch-box)" stroke="var(--arch-stroke)" stroke-width="1.2" /> <text x="468" y="32" text-anchor="middle" fill="var(--arch-text)" font-size="10" font-family="DM Sans,sans-serif" > Integration API </text> <rect x="408" y="52" width="120" height="28" rx="5" fill="var(--arch-box)" stroke="var(--arch-stroke)" stroke-width="1.2" /> <text x="468" y="70" text-anchor="middle" fill="var(--arch-text)" font-size="10" font-family="DM Sans,sans-serif" > IBM Service </text> <rect x="408" y="90" width="120" height="28" rx="5" fill="var(--arch-box)" stroke="var(--arch-stroke)" stroke-width="1.2" /> <text x="468" y="108" text-anchor="middle" fill="var(--arch-text)" font-size="10" font-family="DM Sans,sans-serif" > Legacy Systems </text> <text x="468" y="136" text-anchor="middle" fill="var(--arch-text-muted)" font-size="9.5" font-family="DM Sans,sans-serif" > Backend Services </text> <!-- Observability (dashed, no animation) --> <rect x="548" y="42" width="124" height="48" rx="6" fill="var(--arch-box)" stroke="var(--arch-stroke)" stroke-width="1.2" /> <text x="610" y="61" text-anchor="middle" fill="var(--arch-text-muted)" font-size="10" font-family="DM Sans,sans-serif" > Observability </text> <text x="610" y="77" text-anchor="middle" fill="var(--arch-text)" font-size="10" font-weight="bold" font-family="DM Sans,sans-serif" > Logs / Audit </text> <line x1="528" y1="66" x2="547" y2="66" stroke="var(--arch-stroke)" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr2d)" /> </svg>
+                </figure>
+                <div class="case-detail">
+                  <div><span class="detail-label">THE PROBLEM</span>
+                    <p>30+ APIs were spread across IBM ACE, Node.js, and legacy backends. Each service used a different authentication approach, and there was no shared rate limiting or traffic visibility.</p>
+                    <p>Some consumers still had to contact individual service owners to request access. This made onboarding slow and left several endpoints exposed without authentication.</p>
+                  </div>
+                  <div><span class="detail-label">THE SOLUTION</span>
+                    <p>I used Kong Gateway as the shared entry point for API key and JWT authentication, rate limiting, and upstream routing.</p>
+                    <p> API Connect handled API publishing, subscriptions, lifecycle management, and the developer portal. Existing credentials were rotated and unauthenticated endpoints were closed.</p>
+                  </div>
+                  <div><span class="detail-label">THE RESULT</span>
+                    <p>30+ APIs were brought behind a common gateway layer. Consumer onboarding went from several days to under one day through the self-service portal.</p>
+                    <p>The platform also gave the team one place to manage authentication, traffic policies, and API access.</p>
+                  </div>
+                </div>
+              </details>
             </div>
-          </div>
-          <div class="metrics-strip">
-            <div class="metric">
-              <span class="metric-value">0</span
-              ><span class="metric-label">duplicate records post-sync</span>
+            <div class="case-proof"><span class="proof-value">30+</span><span>APIs governed<br />through one gateway</span><i></i><span class="proof-value">&lt;1d</span><span>consumer<br />onboarding</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="stack section-pad" id="stack" aria-labelledby="stack-title">
+        <div class="section-label"><span>Stack / current toolkit</span></div>
+        <div class="stack-grid">
+          <div class="stack-heading"><p class="eyebrow accent-eyebrow">The tools are only half the story</p><h2 id="stack-title">A practical<br /><em>toolkit.</em></h2><p>I work across the layers where a system becomes dependable: protocols, data, services, and the people who keep them running.</p></div>
+          <div class="stack-groups">
+            <div class="stack-group">
+              <div class="stack-marker" aria-hidden="true"></div>
+              <div>
+                <h3>Middleware</h3>
+                <p>IBM ACE / IIB · IBM API Connect · Kong Gateway · ESQL · SOAP / XML · REST / JSON</p>
+              </div>
             </div>
-            <div class="metric">
-              <span class="metric-value">~2x</span
-              ><span class="metric-label">faster downstream query time</span>
+            <div class="stack-group">
+              <div class="stack-marker" aria-hidden="true"></div>
+              <div>
+                <h3>Backend</h3>
+                <p>Node.js · Golang · Oracle Database · SQL / PL-SQL · Message Queue</p>
+              </div>
             </div>
-            <div class="metric">
-              <span class="metric-value">2 strategies</span
-              ><span class="metric-label"
-                >MERGE vs DELETE+INSERT, chosen per endpoint</span
-              >
+            <div class="stack-group">
+              <div class="stack-marker" aria-hidden="true"></div>
+              <div>
+                <h3>Frontend</h3>
+                <p>ReactJS · JavaScript · HTML / CSS · TypeScript (learning)</p>
+              </div>
+            </div>
+            <div class="stack-group">
+              <div class="stack-marker" aria-hidden="true"></div>
+              <div>
+                <h3>Tools &amp; practices</h3>
+                <p>Git · Postman · API Design · Documentation</p>
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="project-card" data-category="api-gateway">
-          <div class="project-header">
-            <span class="project-title"
-              >API Gateway Management Kong &amp; IBM API Connect</span
-            >
-            <div class="project-tags">
-              <span class="sample-badge">Sample</span>
-              <span class="tag">Kong Gateway</span>
-              <span class="tag">IBM APIC</span>
-              <span class="tag">API Management</span>
-            </div>
-          </div>
-          <!-- Architecture diagram: API Gateway -->
-          <div class="arch-diagram" id="diag2">
-            <p class="arch-label">Architecture Flow</p>
-            <svg
-              viewBox="0 0 680 148"
-              xmlns="http://www.w3.org/2000/svg"
-              style="width: 100%; display: block; padding: 12px 14px 14px"
-            >
-              <defs>
-                <marker
-                  id="arr2"
-                  markerWidth="7"
-                  markerHeight="7"
-                  refX="5"
-                  refY="3.5"
-                  orient="auto"
-                >
-                  <polygon points="0 0, 7 3.5, 0 7" fill="#7c5cd8" />
-                </marker>
-                <marker
-                  id="arr2d"
-                  markerWidth="7"
-                  markerHeight="7"
-                  refX="5"
-                  refY="3.5"
-                  orient="auto"
-                >
-                  <polygon points="0 0, 7 3.5, 0 7" fill="var(--arch-stroke)" />
-                </marker>
-              </defs>
-
-              <!-- Consumers column -->
-              <rect
-                x="4"
-                y="14"
-                width="106"
-                height="28"
-                rx="5"
-                fill="var(--arch-box)"
-                stroke="var(--arch-stroke)"
-                stroke-width="1.2"
-              />
-              <text
-                x="57"
-                y="32"
-                text-anchor="middle"
-                fill="var(--arch-text)"
-                font-size="10"
-                font-family="system-ui,sans-serif"
-              >
-                Web App
-              </text>
-              <rect
-                x="4"
-                y="52"
-                width="106"
-                height="28"
-                rx="5"
-                fill="var(--arch-box)"
-                stroke="var(--arch-stroke)"
-                stroke-width="1.2"
-              />
-              <text
-                x="57"
-                y="70"
-                text-anchor="middle"
-                fill="var(--arch-text)"
-                font-size="10"
-                font-family="system-ui,sans-serif"
-              >
-                Mobile App
-              </text>
-              <rect
-                x="4"
-                y="90"
-                width="106"
-                height="28"
-                rx="5"
-                fill="var(--arch-box)"
-                stroke="var(--arch-stroke)"
-                stroke-width="1.2"
-              />
-              <text
-                x="57"
-                y="108"
-                text-anchor="middle"
-                fill="var(--arch-text)"
-                font-size="10"
-                font-family="system-ui,sans-serif"
-              >
-                3rd Party Client
-              </text>
-              <text
-                x="57"
-                y="136"
-                text-anchor="middle"
-                fill="var(--arch-text-muted)"
-                font-size="9.5"
-                font-family="system-ui,sans-serif"
-              >
-                Consumers
-              </text>
-
-              <!-- Arrows to gateway (animated) -->
-              <line
-                class="flow-line"
-                x1="110"
-                y1="28"
-                x2="184"
-                y2="60"
-                stroke="#7c5cd8"
-                stroke-width="1.6"
-                marker-end="url(#arr2)"
-                stroke-linecap="round"
-              />
-              <line
-                class="flow-line"
-                x1="110"
-                y1="66"
-                x2="184"
-                y2="66"
-                stroke="#7c5cd8"
-                stroke-width="1.6"
-                marker-end="url(#arr2)"
-                stroke-linecap="round"
-              />
-              <line
-                class="flow-line"
-                x1="110"
-                y1="104"
-                x2="184"
-                y2="72"
-                stroke="#7c5cd8"
-                stroke-width="1.6"
-                marker-end="url(#arr2)"
-                stroke-linecap="round"
-              />
-
-              <!-- Kong + APIC -->
-              <rect
-                x="186"
-                y="28"
-                width="158"
-                height="76"
-                rx="6"
-                fill="var(--arch-box2)"
-                stroke="#7c5cd8"
-                stroke-width="1.4"
-              />
-              <text
-                x="265"
-                y="50"
-                text-anchor="middle"
-                fill="#7c5cd8"
-                font-size="10"
-                font-weight="700"
-                font-family="system-ui,sans-serif"
-              >
-                API Gateway Layer
-              </text>
-              <rect
-                x="196"
-                y="57"
-                width="66"
-                height="34"
-                rx="4"
-                fill="var(--arch-box)"
-                stroke="var(--arch-stroke)"
-                stroke-width="1"
-              />
-              <text
-                x="229"
-                y="72"
-                text-anchor="middle"
-                fill="var(--arch-text)"
-                font-size="9.5"
-                font-family="system-ui,sans-serif"
-              >
-                Kong
-              </text>
-              <text
-                x="229"
-                y="84"
-                text-anchor="middle"
-                fill="var(--arch-text-muted)"
-                font-size="8.5"
-                font-family="system-ui,sans-serif"
-              >
-                Rate limit / Auth
-              </text>
-              <rect
-                x="272"
-                y="57"
-                width="64"
-                height="34"
-                rx="4"
-                fill="var(--arch-box)"
-                stroke="var(--arch-stroke)"
-                stroke-width="1"
-              />
-              <text
-                x="304"
-                y="72"
-                text-anchor="middle"
-                fill="var(--arch-text)"
-                font-size="9.5"
-                font-family="system-ui,sans-serif"
-              >
-                IBM APIC
-              </text>
-              <text
-                x="304"
-                y="84"
-                text-anchor="middle"
-                fill="var(--arch-text-muted)"
-                font-size="8.5"
-                font-family="system-ui,sans-serif"
-              >
-                Lifecycle Mgmt
-              </text>
-
-              <!-- Arrows to services (animated) -->
-              <line
-                class="flow-line"
-                x1="344"
-                y1="46"
-                x2="406"
-                y2="30"
-                stroke="#7c5cd8"
-                stroke-width="1.6"
-                marker-end="url(#arr2)"
-                stroke-linecap="round"
-              />
-              <line
-                class="flow-line"
-                x1="344"
-                y1="66"
-                x2="406"
-                y2="66"
-                stroke="#7c5cd8"
-                stroke-width="1.6"
-                marker-end="url(#arr2)"
-                stroke-linecap="round"
-              />
-              <line
-                class="flow-line"
-                x1="344"
-                y1="86"
-                x2="406"
-                y2="100"
-                stroke="#7c5cd8"
-                stroke-width="1.6"
-                marker-end="url(#arr2)"
-                stroke-linecap="round"
-              />
-
-              <!-- Backend Services -->
-              <rect
-                x="408"
-                y="14"
-                width="120"
-                height="28"
-                rx="5"
-                fill="var(--arch-box)"
-                stroke="var(--arch-stroke)"
-                stroke-width="1.2"
-              />
-              <text
-                x="468"
-                y="32"
-                text-anchor="middle"
-                fill="var(--arch-text)"
-                font-size="10"
-                font-family="system-ui,sans-serif"
-              >
-                Integration API
-              </text>
-              <rect
-                x="408"
-                y="52"
-                width="120"
-                height="28"
-                rx="5"
-                fill="var(--arch-box)"
-                stroke="var(--arch-stroke)"
-                stroke-width="1.2"
-              />
-              <text
-                x="468"
-                y="70"
-                text-anchor="middle"
-                fill="var(--arch-text)"
-                font-size="10"
-                font-family="system-ui,sans-serif"
-              >
-                SAP Service
-              </text>
-              <rect
-                x="408"
-                y="90"
-                width="120"
-                height="28"
-                rx="5"
-                fill="var(--arch-box)"
-                stroke="var(--arch-stroke)"
-                stroke-width="1.2"
-              />
-              <text
-                x="468"
-                y="108"
-                text-anchor="middle"
-                fill="var(--arch-text)"
-                font-size="10"
-                font-family="system-ui,sans-serif"
-              >
-                Legacy Systems
-              </text>
-              <text
-                x="468"
-                y="136"
-                text-anchor="middle"
-                fill="var(--arch-text-muted)"
-                font-size="9.5"
-                font-family="system-ui,sans-serif"
-              >
-                Backend Services
-              </text>
-
-              <!-- Observability (dashed, no animation) -->
-              <rect
-                x="548"
-                y="42"
-                width="124"
-                height="48"
-                rx="6"
-                fill="var(--arch-box)"
-                stroke="var(--arch-stroke)"
-                stroke-width="1.2"
-              />
-              <text
-                x="610"
-                y="61"
-                text-anchor="middle"
-                fill="var(--arch-text-muted)"
-                font-size="10"
-                font-family="system-ui,sans-serif"
-              >
-                Observability
-              </text>
-              <text
-                x="610"
-                y="77"
-                text-anchor="middle"
-                fill="var(--arch-text)"
-                font-size="10"
-                font-weight="bold"
-                font-family="system-ui,sans-serif"
-              >
-                Logs / Audit
-              </text>
-              <line
-                x1="528"
-                y1="66"
-                x2="547"
-                y2="66"
-                stroke="var(--arch-stroke)"
-                stroke-width="1.3"
-                stroke-dasharray="4 3"
-                marker-end="url(#arr2d)"
-              />
-            </svg>
-          </div>
-
-          <div class="project-rows">
-            <div class="project-row">
-              <span class="row-label problem">Problem</span>
-              <ul class="row-bullets">
-                <li>
-                  30+ APIs across IBM ACE, Node.js, and legacy backends, each
-                  with its own auth scheme (basic auth, API key, or none)
-                </li>
-                <li>
-                  No rate limiting, no traffic visibility; consumer onboarding
-                  required contacting each service owner individually, days of
-                  waiting
-                </li>
-                <li>
-                  Security review flagged several APIs as publicly exposed
-                  without authentication
-                </li>
-              </ul>
-            </div>
-            <div class="project-row">
-              <span class="row-label solution">Solution</span>
-              <ul class="row-bullets">
-                <li>
-                  <strong style="color: var(--text)">Kong Gateway</strong>
-                  deployed as edge proxy: API key + JWT auth, per-consumer rate
-                  limiting, upstream routing
-                </li>
-                <li>
-                  <strong style="color: var(--text)">IBM API Connect</strong>
-                  for lifecycle management: API publishing, subscription
-                  management, self-service developer portal
-                </li>
-                <li>
-                  All APIs migrated behind the gateway, credentials rotated,
-                  unauthenticated endpoints closed
-                </li>
-              </ul>
-            </div>
-            <div class="project-row">
-              <span class="row-label result">Result</span>
-              <ul class="row-bullets">
-                <li>
-                  All 30+ APIs governed through one enforced layer. Auth and
-                  rate limits can't be bypassed
-                </li>
-                <li>
-                  Consumer onboarding time dropped from days to under 1 day via
-                  the self-service portal
-                </li>
-                <li>0 unauthorized access incidents recorded since rollout</li>
-              </ul>
-            </div>
-          </div>
-          <div class="metrics-strip">
-            <div class="metric">
-              <span class="metric-value">30+</span
-              ><span class="metric-label"
-                >APIs brought under centralized control</span
-              >
-            </div>
-            <div class="metric">
-              <span class="metric-value">days → &lt;1 day</span
-              ><span class="metric-label">consumer onboarding time</span>
-            </div>
-            <div class="metric">
-              <span class="metric-value">0</span
-              ><span class="metric-label"
-                >unauthorized access incidents post-rollout</span
-              >
-            </div>
+      <section class="contact section-pad" id="contact" aria-labelledby="contact-title">
+        <div class="contact-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="section-label"><span>Contact / open channel</span></div>
+        <div class="contact-inner">
+          <p class="eyebrow">Have a system that needs a better conversation?</p>
+          <h2 id="contact-title">Let’s make the<br /><em>connection</em> count.</h2>
+          <p class="contact-copy">Whether you’re untangling a legacy flow, designing an API layer, or just want to talk about the work behind reliable systems, I’d love to hear from you.</p>
+          <div class="contact-actions">
+            <a class="button button-light" href="mailto:diahfn26@gmail.com">diahfn26@gmail.com <span>↗</span></a>
+            <a class="contact-social" href="https://www.linkedin.com/in/diah-fitrianingrum/" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
           </div>
         </div>
-      </div>
-    </section>
+        <div class="contact-footer-note">Based in Jakarta<br />available across time zones</div>
+      </section>
+    </main>
 
-    <section id="skills">
-      <span class="label">Skills</span>
-      <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 4px">
-        Tech Stack
-      </h2>
-      <p style="color: var(--muted); font-size: 14px; margin-bottom: 0">
-        Tools and technologies I use on a daily basis.
-      </p>
-
-      <div class="skills-groups">
-        <div class="skill-group">
-          <h4>Integration</h4>
-          <div class="skill-pills">
-            <span class="pill">IBM ACE / IIB</span>
-            <span class="pill">IBM API Connect</span>
-            <span class="pill">Kong Gateway</span>
-            <span class="pill">ESQL</span>
-            <span class="pill">SOAP / XML</span>
-            <span class="pill">REST / JSON</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h4>Backend</h4>
-          <div class="skill-pills">
-            <span class="pill">Node.js</span>
-            <span class="pill">Oracle Database</span>
-            <span class="pill">SQL / PL-SQL</span>
-            <span class="pill">Message Queue</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h4>Frontend</h4>
-          <div class="skill-pills">
-            <span class="pill">ReactJS</span>
-            <span class="pill">JavaScript</span>
-            <span class="pill">HTML / CSS</span>
-            <span class="pill pill-learning">Next.js<span class="pill-tag">in progress</span></span>
-            <span class="pill pill-learning">TypeScript<span class="pill-tag">learning</span></span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h4>Tools &amp; Practices</h4>
-          <div class="skill-pills">
-            <span class="pill">Git</span>
-            <span class="pill">Postman</span>
-            <span class="pill">SAP Integration</span>
-            <span class="pill">API Design</span>
-            <span class="pill">Documentation</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <span class="label">Contact</span>
-      <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 8px">
-        Let's Connect
-      </h2>
-      <p class="contact-intro">
-        Have an integration project, need help with API design, or just want to
-        talk middleware? Reach out through any of the channels below.
-      </p>
-      <div class="contact-links">
-        <a href="mailto:diahfn26@email.com" class="contact-link">
-          <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
-            ></path>
-          </svg>
-          diahfn26@email.com
-        </a>
-
-        <a
-          href="https://www.linkedin.com/in/diah-fitrianingrum/"
-          class="contact-link"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-            ></path>
-          </svg>
-          LinkedIn
-        </a>
-      </div>
-      <div class="contact-links">
-        <div id="copyFeedback" class="copy-feedback">
-          Email copied to clipboard!
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <p style="color: var(--muted)">© 2026 Diah. All rights reserved.</p>
-    </footer>
-
-    <script>
-      /* ── DARK / LIGHT TOGGLE ── */
-      const html = document.documentElement;
-      const btn = document.getElementById("themeToggle");
-      const lbl = document.getElementById("themeLabel");
-      const menuToggle = document.getElementById('menuToggle');
-      const navLinks = document.getElementById('navLinks');
-
-      const currentTheme = localStorage.getItem("theme") || "dark";
-      html.setAttribute("data-theme", currentTheme);
-
-      menuToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-      });
-
-      function syncLabel() {
-        const isDark = html.getAttribute("data-theme") === "dark";
-        lbl.textContent = isDark ? "Light" : "Dark";
-      }
-      syncLabel();
-
-      document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-          navLinks.classList.remove('active');
-        });
-      });
-      btn.addEventListener("click", () => {
-        const next =
-          html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        html.setAttribute("data-theme", next);
-        localStorage.setItem("theme", next);
-        syncLabel();
-      });
-
-      /* ── FADE IN ON SCROLL ── */
-      const sections = document.querySelectorAll("section");
-      const scrollObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-            }
-          });
-        },
-        { threshold: 0.1 },
-      );
-
-      sections.forEach((s) => scrollObserver.observe(s));
-
-      /* ── COPY EMAIL FUNCTION ── */
-      const emailLink = document.querySelector('a[href^="mailto:"]');
-      emailLink.addEventListener("click", (e) => {
-        e.preventDefault();
-        const email = "diahfn26@email.com";
-        navigator.clipboard.writeText(email).then(() => {
-          const feedback = document.getElementById("copyFeedback");
-          feedback.style.display = "block";
-          setTimeout(() => {
-            feedback.style.display = "none";
-          }, 2000);
-          // Keep the email client open after copying (optional)
-          window.location.href = `mailto:${email}`;
-        });
-      });
-
-      /* ── PROJECT FILTER & SVG ANIMATION ── */
-      const filterBtns = document.querySelectorAll(".filter-btn");
-      const cards = document.querySelectorAll(".project-card");
-
-      filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          filterBtns.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const f = btn.dataset.filter;
-          cards.forEach((card) => {
-            const match = f === "all" || card.dataset.category === f;
-            card.classList.toggle("hidden", !match);
-          });
-        });
-      });
-
-      const diagrams = document.querySelectorAll(".arch-diagram");
-      const diagObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const diag = entry.target;
-              diag.classList.remove("animated");
-              void diag.offsetWidth;
-              diag.classList.add("animated");
-            }
-          });
-        },
-        { threshold: 0.35 },
-      );
-
-      diagrams.forEach((d) => diagObserver.observe(d));
-    </script>
+    <footer class="site-footer"><span>© 2026 Diah Fitrianingrum</span><span>Built with intent, not a template.</span><a href="#top">Back to top ↑</a></footer>
   </body>
 </html>
